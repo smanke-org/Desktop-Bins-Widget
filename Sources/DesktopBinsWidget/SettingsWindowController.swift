@@ -21,6 +21,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
 
     func show() {
         if let window {
+            AppPresence.willShowWindow()
             NSApp.activate(ignoringOtherApps: true)
             window.makeKeyAndOrderFront(nil)
             WhatsNew.shared.present(on: window)
@@ -53,6 +54,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         window.center()
         self.window = window
 
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
         // After an update whose notes weren't seen yet.

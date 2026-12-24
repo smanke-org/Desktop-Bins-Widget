@@ -16,6 +16,11 @@ struct SettingsView: View {
                     .help("Quitting Desktop Bins Widget asks first, so a stray ⌘Q doesn't take your bins off the desktop.")
                 Toggle("Show in Dock", isOn: $settings.showInDock)
                     .help("Adds a Dock icon whose right-click menu opens Settings.")
+                if !settings.showInDock {
+                    Text(AppPresence.dockNote)
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Toggle("Show in menu bar", isOn: $settings.showInMenuBar)
                 Toggle("Put in ToolHUD’s menu while ToolHUD is running", isOn: $hub.foldIntoToolHUD)
                     .help("ToolHUD shows this menu as a submenu of its own, and Desktop Bins Widget’s icon leaves the menu bar until ToolHUD quits.")

@@ -17,6 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItemController: StatusItemController!
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        AppPresence.followWindows()
         #if DEBUG
         // A test run of the agent CLI (APP_STORE): its own bins, folders and settings, and the
         // agent socket. Nothing else starts: no panels on screen, menu bar item, Dock icon,
